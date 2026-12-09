@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0e6e6e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%90%3C/text%3E%3C/svg%3E">
 <!--
-  Create by Pak Hazz alat bantu AI Claude Code. semoga Allah SWT berikan ilmu yang bermanfaat
+  Create by Pak Hazz alat bantu AI Claude Code. semoga allah berikan ilmu yang bermanfaat
   TEMPLATE SLIDE INTERAKTIF GABUNGAN (satu file, tanpa server, bisa offline)
   Cara pakai : klik ganda file ini di Chrome/Edge.
   Cara edit  : buka dengan Notepad/VS Code, ubah bagian "EDIT KONTEN" (CONFIG, LKPD, SLIDES, BANK). Mesin di bawahnya tidak perlu diubah.
@@ -249,20 +249,22 @@ const arah = (a, b) => {                  // 3, -2 -> "3 satuan ke kanan dan 2 s
   return t.length ? t.join(' dan ') : 'tidak bergeser';
 };
 let NSVG = 0;
-/* Bidang Kartesius -8..8 (x) dan -6..6 (y). isi(h) mengembalikan isi SVG; h = { X, Y, u, mk }. */
+/* Batas bidang Kartesius di layar (ubah di sini bila perlu). Setiap bilangan bulat pada sumbu diberi angka. */
+const BIDANG = { xmin: -10, xmax: 10, ymin: -8, ymax: 8 };
+/* isi(h) mengembalikan isi SVG; h = { X, Y, u, mk }. */
 function bidang(isi, aria) {
-  const xmin = -8, xmax = 8, ymin = -6, ymax = 6, u = 22, p = 24;
+  const { xmin, xmax, ymin, ymax } = BIDANG, u = 26, p = 24;
   const W = p * 2 + (xmax - xmin) * u, H = p * 2 + (ymax - ymin) * u;
   const X = x => p + (x - xmin) * u, Y = y => p + (ymax - y) * u, id = 'pk' + (++NSVG);
   let g = '';
   for (let x = xmin; x <= xmax; x++) g += `<line x1="${X(x)}" y1="${Y(ymin)}" x2="${X(x)}" y2="${Y(ymax)}" style="stroke:currentColor;stroke-opacity:${x ? .13 : .75};stroke-width:${x ? 1 : 1.8}"/>`;
   for (let y = ymin; y <= ymax; y++) g += `<line x1="${X(xmin)}" y1="${Y(y)}" x2="${X(xmax)}" y2="${Y(y)}" style="stroke:currentColor;stroke-opacity:${y ? .13 : .75};stroke-width:${y ? 1 : 1.8}"/>`;
-  for (let x = xmin + 2; x < xmax; x += 2) if (x) g += `<text x="${X(x)}" y="${Y(0) + 15}" text-anchor="middle" font-size="10" style="fill:currentColor;opacity:.7">${tanda(x)}</text>`;
-  for (let y = ymin + 2; y < ymax; y += 2) if (y) g += `<text x="${X(0) - 6}" y="${Y(y) + 4}" text-anchor="end" font-size="10" style="fill:currentColor;opacity:.7">${tanda(y)}</text>`;
+  for (let x = xmin + 1; x < xmax; x++) if (x) g += `<text x="${X(x)}" y="${Y(0) + 17}" text-anchor="middle" font-size="12.5" style="fill:currentColor;opacity:.7">${tanda(x)}</text>`;
+  for (let y = ymin + 1; y < ymax; y++) if (y) g += `<text x="${X(0) - 5}" y="${Y(y) + 4}" text-anchor="end" font-size="12.5" style="fill:currentColor;opacity:.7">${tanda(y)}</text>`;
   g += `<text x="${X(xmax) - 4}" y="${Y(0) - 6}" text-anchor="end" font-size="13" font-weight="700" style="fill:currentColor">x</text><text x="${X(0) + 7}" y="${Y(ymax) + 12}" font-size="13" font-weight="700" style="fill:currentColor">y</text><text x="${X(0) - 5}" y="${Y(0) + 15}" text-anchor="end" font-size="10" style="fill:currentColor;opacity:.7">O</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria || 'Bidang Kartesius'}" class="bk" style="color:var(--ink)"><defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--gold)"/></marker></defs>${g}${isi({ X, Y, u, mk: `url(#${id})` })}</svg>`;
 }
-const titik = (h, x, y, lbl, w = 'var(--acc)') => `<circle cx="${h.X(x)}" cy="${h.Y(y)}" r="5.5" style="fill:${w};stroke:#fff;stroke-width:1.5"/><text x="${h.X(x) + 7}" y="${h.Y(y) - 8}" font-size="13" font-weight="800" style="fill:currentColor">${lbl}</text>`;
+const titik = (h, x, y, lbl, w = 'var(--acc)') => `<circle cx="${h.X(x)}" cy="${h.Y(y)}" r="5.5" style="fill:${w};stroke:#fff;stroke-width:1.5"/><text x="${h.X(x) + 7}" y="${h.Y(y) - 8}" font-size="16" font-weight="800" style="fill:currentColor">${lbl}</text>`;
 const pts = (h, P) => P.map(([x, y]) => h.X(x) + ',' + h.Y(y)).join(' ');
 /* Gambar translasi bergerak. P: [[x,y],...], nama: ['A','B',...]. Bangun asli putus-putus, bayangan bergerak dari asli ke posisi baru. */
 function geserSVG(P, a, b, nama, tutup) {
@@ -298,10 +300,10 @@ function bertahapSVG(P, a, b, nama, n) {
 function garisSVG(n) {
   return bidang(h => {
     const ruas = (x1, y1, x2, y2, gaya) => `<line x1="${h.X(x1)}" y1="${h.Y(y1)}" x2="${h.X(x2)}" y2="${h.Y(y2)}" style="${gaya}"/>`;
-    let s = ruas(-3.5, -6, 2.5, 6, 'stroke:currentColor;stroke-opacity:.6;stroke-width:2.5') + titik(h, 0, 1, 'A', 'var(--soft)') + titik(h, 2, 5, 'B', 'var(--soft)');
+    let s = ruas(-4.5, -8, 3.5, 8, 'stroke:currentColor;stroke-opacity:.6;stroke-width:2.5') + titik(h, 0, 1, 'A', 'var(--soft)') + titik(h, 2, 5, 'B', 'var(--soft)');
     if (n >= 2) s += ruas(0, 1, 3, -1, 'stroke:var(--gold);stroke-width:2;stroke-dasharray:4 3') + titik(h, 3, -1, 'A′');
     if (n >= 3) s += ruas(2, 5, 5, 3, 'stroke:var(--gold);stroke-width:2;stroke-dasharray:4 3') + titik(h, 5, 3, 'B′');
-    if (n >= 4) s += ruas(.5, -6, 6.5, 6, 'stroke:var(--acc);stroke-width:3');
+    if (n >= 4) s += ruas(-.5, -8, 7.5, 8, 'stroke:var(--acc);stroke-width:3');
     return s;
   }, 'Garis g melalui A(0, 1) dan B(2, 5) serta bayangannya.');
 }
@@ -411,7 +413,7 @@ const SLIDES = [
 
   { tipe: 'kartesius', id: 'studi', waktu: 5, label: 'Niroke · Studi kasus', judul: 'Coba sendiri di bidang Kartesius',
     awal: { x: -3, y: 2, a: 5, b: -4, xx: 2, yy: -2 },        // angka awal saat slide dibuka; boleh diubah
-    catatan: 'Tiga studi kasus dalam satu bidang. (1) Isi titik asal dan translasi, bayangan muncul otomatis. (2) Isi titik asal dan bayangan, translasi muncul otomatis. (3) Isi bayangan dan translasi, titik asal muncul otomatis. Centang Tebak dulu agar hasil tersembunyi sampai murid menjawab di buku; minta murid maju mengetik angka. Batas bidang: x dari −8 sampai 8, y dari −6 sampai 6.' },
+    catatan: 'Tiga studi kasus dalam satu bidang. (1) Isi titik asal dan translasi, bayangan muncul otomatis. (2) Isi titik asal dan bayangan, translasi muncul otomatis. (3) Isi bayangan dan translasi, titik asal muncul otomatis. Centang Tebak dulu agar hasil tersembunyi sampai murid menjawab di buku; minta murid maju mengetik angka. Batas bidang: x dari −10 sampai 10, y dari −8 sampai 8 (ubah di BIDANG).' },
 
   { tipe: 'kuis', id: 'kuis', waktu: 5, label: 'Kuis', judul: 'Cek pemahamanmu', jumlah: { 1: 2, 2: 2, 3: 1 },
     catatan: 'Lima soal acak berjenjang dari bank soal, selalu memuat bangun datar dan soal cerita denah. Soal salah otomatis masuk ke slide Tinjau kesalahan. Matikan kunci jawaban di Panel guru sebelum murid mengerjakan.' },
@@ -701,7 +703,7 @@ const RENDER = {
         <div class="kartu lk" hidden><b>Cara menghitung</b><ol class="langkah-k"></ol></div>
         <div class="kartu tb" hidden style="overflow-x:auto"><table><thead><tr><th scope="col">Kasus</th><th scope="col">P</th><th scope="col">T</th><th scope="col">P′</th></tr></thead><tbody></tbody></table></div></div></div>`;
     const kk = $('.kk', el), U = $('.umpan', el), bk = $('[data-bk]', el), tb = $('[data-tb]', el);
-    const dalam = (x, y) => x >= -8 && x <= 8 && y >= -6 && y <= 6;
+    const dalam = (x, y) => x >= BIDANG.xmin && x <= BIDANG.xmax && y >= BIDANG.ymin && y <= BIDANG.ymax;
     const susun = () => {     // baris yang diisi berupa kotak isian, baris yang dicari berupa kotak hasil
       const d = MODE[m];
       kk.innerHTML = ['P', 'T', 'B'].map(k => { const [nm, sb, p, q] = BAR[k], cari = d.cari === k;
@@ -730,7 +732,7 @@ const RENDER = {
       if (r && buka) $('.langkah-k', el).innerHTML = d.langkah(r).map(t => `<li>${t}</li>`).join('');
       bk.hidden = !r || buka;
       if (!r) return;
-      if (!dalam(r.x, r.y) || !dalam(r.xx, r.yy)) umpan(U, 'info', 'Ada titik di luar bidang.', 'Bidang hanya memuat x dari −8 sampai 8 dan y dari −6 sampai 6, jadi titik itu tidak digambar. Perhitungannya tetap berlaku.');
+      if (!dalam(r.x, r.y) || !dalam(r.xx, r.yy)) umpan(U, 'info', 'Ada titik di luar bidang.', `Bidang hanya memuat x dari ${tanda(BIDANG.xmin)} sampai ${BIDANG.xmax} dan y dari ${tanda(BIDANG.ymin)} sampai ${BIDANG.ymax}, jadi titik itu tidak digambar. Perhitungannya tetap berlaku.`);
       else U.hidden = true;
     };
     function hitung() {
