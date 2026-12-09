@@ -9,13 +9,14 @@
 <meta name="theme-color" content="#0e6e6e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%90%3C/text%3E%3C/svg%3E">
 <!--
+  Create by Pak Hazz alat bantu AI Claude Code. semoga allah berikan ilmu yang bermanfaat
   TEMPLATE SLIDE INTERAKTIF GABUNGAN (satu file, tanpa server, bisa offline)
   Cara pakai : klik ganda file ini di Chrome/Edge.
   Cara edit  : buka dengan Notepad/VS Code, ubah bagian "EDIT KONTEN" (CONFIG, LKPD, SLIDES, BANK). Mesin di bawahnya tidak perlu diubah.
   Tipe slide : judul, materi, pemantik, simulasi, flipcard, konsep, langkah, urutkan, benar-salah,
-               pasangkan, kuis, latihan, tinjau, diskusi, refleksi, rekap
+               pasangkan, kuis, latihan, lkpd, tinjau, diskusi, refleksi, rekap
   Pintasan   : → Spasi PgDn = lanjut | ← PgUp = kembali | M daftar slide | G panel guru | R pilih siswa acak | J mulai/jeda jam pelajaran | T tema | F layar penuh
-  LKPD       : isi diubah pada LKPD, dicetak lewat Panel guru > Alat kelas > Cetak LKPD (Ctrl+P juga mencetak LKPD).
+  LKPD       : isi diubah pada LKPD, ditampilkan di slide tipe 'lkpd' (murid menulis di buku tugas); cadangannya dicetak lewat Panel guru > Alat kelas > Cetak LKPD (Ctrl+P juga mencetak LKPD).
   Font: memakai font sistem (tanpa unduhan), jadi 100% offline.
   Waktu      : atur CONFIG.jp dan CONFIG.menitJP; jumlah "waktu" semua slide harus sama dengan totalnya (dicek di Panel guru > Rencana waktu).
 -->
@@ -88,6 +89,8 @@ dialog::backdrop{background:rgba(20,28,38,.6)}.dh{display:flex;align-items:cente
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .vk{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.15;padding:0 .4em;border-left:2px solid;border-right:2px solid;border-radius:.6em/50%}
 .gbr{max-width:400px;margin:.4em auto 0}
+.soal-buku{font-size:1.25em}
+.buku{font-size:1.15em;line-height:1.9;font-variant-numeric:tabular-nums}
 .tebak input{width:4.5em}
 .pkt li{margin-bottom:.8em}.pkt .k{color:var(--ok);font-weight:600}
 .jam{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 12px;margin-bottom:6px;background:var(--card);border:2px solid var(--line);border-radius:var(--r)}
@@ -199,15 +202,22 @@ const CONFIG = {
 
 /* ---- LKPD (dicetak dari Panel guru). Nama sekolah, kelas, dan mapel diambil dari CONFIG. ----
    soal[]: judul, teks[] (paragraf), bidang {nama:[…], titik:[[x,y],…]} bila perlu bidang berpetak,
-   akhir (teks di bawah bidang), baris (banyak garis jawaban). kunci hanya tampil di catatan guru. */
+   akhir (teks di bawah bidang), baris (banyak garis jawaban) dipakai untuk cetak.
+   buku[] = kerangka yang disalin murid ke buku tugas, tips = petunjuk di layar, cocok = jawaban yang boleh
+   dibuka untuk dicocokkan bersama. kunci hanya tampil di catatan guru. */
 const LKPD = {
   judul: 'LKPD: Translasi (Pergeseran)',
   soal: [
     { judul: 'Gambar bayangannya', teks: ['Segitiga DEF ditranslasi oleh T(8, −4). Gambar segitiga D′E′F′ pada bidang berikut.'],
+      buku: ['1. T(8, −4)', 'D(−6, 1) → D′( … , … )', 'E(−3, 1) → E′( … , … )', 'F(−6, 5) → F′( … , … )', 'Gambar:'],
+      tips: 'Sumbu x dari −7 sampai 6 dan sumbu y dari −4 sampai 6. 1 satuan = 1 cm (buku kotak-kotak: 1 petak).',
+      cocok: 'D′(2, −3), E′(5, −3), F′(2, 1)',
       bidang: { nama: ['D', 'E', 'F'], titik: [[-6, 1], [-3, 1], [-6, 5]] }, akhir: 'D′( …… , …… ) &nbsp;&nbsp; E′( …… , …… ) &nbsp;&nbsp; F′( …… , …… )' },
     { judul: 'Memindahkan tenda', teks: ['Pada denah (ilustrasi), meja pendaftaran dipindah dari M(−4, −3) ke N(2, 1). Tenda di K(−1, 2) harus dipindah dengan translasi yang sama. Satu satuan mewakili 5 meter.',
-      'a. Tentukan translasinya. &nbsp; b. Di mana posisi baru tenda? &nbsp; c. Jika tenda dibawa mendatar dulu lalu tegak, berapa meter jaraknya?'], baris: 4 },
-    { judul: 'Tiket keluar', teks: ['Mengapa segitiga yang ditranslasi tidak berubah bentuk dan ukurannya?'], baris: 3 }
+      'a. Tentukan translasinya. &nbsp; b. Di mana posisi baru tenda? &nbsp; c. Jika tenda dibawa mendatar dulu lalu tegak, berapa meter jaraknya?'], baris: 4,
+      buku: ['2. M(−4, −3) → N(2, 1); K(−1, 2); 1 satuan = 5 m', 'a. T = …', 'b. K′ = …', 'c. Jarak = …'] },
+    { judul: 'Tiket keluar', teks: ['Mengapa segitiga yang ditranslasi tidak berubah bentuk dan ukurannya?'], baris: 3,
+      buku: ['3. Bentuk dan ukuran tetap karena …'], tips: 'Dikerjakan saat refleksi.' }
   ],
   rubrik: [   // [soal, skor 3, skor 2, skor 1]
     ['Soal 1', 'Ketiga koordinat dan gambar benar', 'Ada satu kekeliruan', 'Dua kekeliruan atau lebih'],
@@ -366,12 +376,12 @@ const SLIDES = [
     gambar: k => bertahapSVG([[-2, 1], [1, 1], [-1, 4]], 3, -2, ['P', 'Q', 'R'], Math.max(0, Math.min(3, k - 1))),
     catatan: 'Niroke (menirukan): guru mencontohkan, murid menirukan di buku. Sebelum membuka tiap langkah, tanyakan langkah berikutnya dan alasannya. Langkah periksa sering dilewati; beri penekanan.' },
 
-  { tipe: 'urutkan', id: 'urut', waktu: 4, label: 'Niroke · Latihan', judul: 'Susun langkah mencari translasinya',
+  { tipe: 'urutkan', id: 'urut', waktu: 2, label: 'Niroke · Latihan', judul: 'Susun langkah mencari translasinya',
     soal: 'Titik <b>A(2, −1)</b> digeser menjadi <b>A′(−1, 3)</b>. Tentukan T(a, b). <b>Awas, ada satu langkah pengecoh.</b>',
     langkah: ['Tulis aturan: (2 + a, −1 + b) = (−1, 3).', 'Bandingkan absis dan ordinat: 2 + a = −1 dan −1 + b = 3, jadi a = −3 dan b = 4.', 'Periksa: (2 + (−3), −1 + 4) = (−1, 3). Jadi T(−3, 4).'],
     pengecoh: 'Hitung a = 2 − (−1) = 3.', pesanPengecoh: 'Langkah itu mengurangkan terbalik (asal dikurangi bayangan). Yang benar a = x′ − x = −1 − 2 = −3, karena titik bergeser ke kiri.',
     pola: 'Pola berpikirnya: tulis aturan, bandingkan koordinat yang sejenis, lalu periksa.',
-    catatan: 'Kerja berpasangan 3 menit, pembahasan 1 menit. Tanyakan mengapa pengecoh itu menggoda.' },
+    catatan: 'Kerja berpasangan 1,5 menit, pembahasan 30 detik. Tanyakan mengapa pengecoh itu menggoda.' },
 
   { tipe: 'benar-salah', id: 'bs', waktu: 3, label: 'Kuis cepat', judul: 'Benar atau salah?',
     pernyataan: [{ t: 'Bayangan A(4, −2) oleh T(−1, 5) adalah A′(3, 3).', j: true, a: '4 + (−1) = 3 dan −2 + 5 = 3.' },
@@ -393,9 +403,8 @@ const SLIDES = [
     levelNama: ['Bayangan satu titik', 'Translasi dan bangun datar', 'Soal cerita denah', 'Dua translasi'],
     catatan: 'Soal dibangkitkan acak, jawabannya bisa negatif. Murid yang sudah paham naik level setelah 2 jawaban benar tanpa petunjuk. Tombol Pengayaan (dua translasi berurutan) di luar capaian wajib, untuk murid yang cepat selesai.' },
 
-  { tipe: 'materi', id: 'lkpd', waktu: 5, label: 'LKPD', judul: 'Sekarang giliran tanganmu', 
-    poin: ['Kerjakan <b>LKPD nomor 1</b>: gambar bayangan segitiga DEF pada bidang berpetak.', 'Kerjakan <b>LKPD nomor 2</b>: soal cerita pemindahan tenda. Tulis caramu.', 'Nomor 3 (tiket keluar) dikerjakan nanti pada slide refleksi.'],
-    catatan: 'Bagikan LKPD (cetak sebelum pelajaran lewat tab Alat kelas). Kunci: ' + LKPD.kunci + ' Kumpulkan di akhir sebagai bukti belajar tiap murid.' },
+  { tipe: 'lkpd', id: 'lkpd', waktu: 7, label: 'LKPD · Buku tugas', judul: 'Kerjakan di buku tugasmu',
+    catatan: 'Soal tampil satu per satu; murid menyalin kerangka jawaban saja, bukan teks soal. Nomor 1 dan 2 dalam 7 menit, termasuk 1 menit tukar buku untuk mencocokkan nomor 1. Nomor 3 saat refleksi. Kunci: ' + LKPD.kunci + ' Skor diisi saat memeriksa buku di akhir materi.' },
 
   { tipe: 'tinjau', id: 'tinjau', waktu: 3, label: 'Tinjau kesalahan', judul: 'Belajar dari jawaban yang belum tepat',
     catatan: 'Slide ini menampilkan soal yang salah dari kuis, benar-salah, dan latihan. Beri apresiasi dulu, baru luruskan. Minta murid memilih satu kesalahan dan menjelaskan penyebabnya kepada teman.' },
@@ -408,7 +417,7 @@ const SLIDES = [
 
   { tipe: 'refleksi', id: 'refleksi', waktu: 3, label: 'Refleksi', judul: 'Seberapa jauh kamu sudah sampai?',
     tujuan: [{ t: 'Aku bisa menentukan bayangan titik hasil translasi.', ulang: 'eks1' }, { t: 'Aku bisa menentukan bayangan bangun datar dan menjelaskan mengapa bentuknya tetap.', ulang: 'eks2' }, { t: 'Aku bisa menyelesaikan soal cerita translasi pada denah.', ulang: 'tantangan' }],
-    tiket: 'Tulis di LKPD nomor 3: <b>mengapa segitiga yang ditranslasi tidak berubah bentuk dan ukurannya?</b>',
+    tiket: 'Tulis di buku tugas, nomor 3: <b>mengapa segitiga yang ditranslasi tidak berubah bentuk dan ukurannya?</b>',
     contoh: 'Pada translasi, setiap titik sudut digeser dengan jarak dan arah yang sama. Karena semua titik berpindah bersama-sama, jarak antartitik tidak berubah, sehingga panjang sisi dan besar sudutnya tetap. Yang berubah hanya letaknya.',
     catatan: 'Penilaian diri 1 menit, tiket keluar 2 menit. Murid yang menjawab Belum paham diarahkan mengulang slide terkait, lalu dicatat untuk pendampingan.' },
 
@@ -698,6 +707,19 @@ const RENDER = {
     $('[data-n]', el).onclick = baru;
     $$('[data-l]', el).forEach(b => b.onclick = () => { lv = +b.dataset.l; $$('[data-l]', el).forEach(x => x.setAttribute('aria-pressed', x === b)); baru(); });
     baru();
+  },
+  lkpd(s, el) {
+    const n = LKPD.soal.length, skor = LKPD.soal.map((_, i) => `${i + 1} [&emsp;]`).join('&emsp;');
+    el.innerHTML = kpl(s) + `<p class="soft">Di buku tulis judul <b>${LKPD.judul}</b> dan tanggal hari ini.</p><div class="chips" role="group" aria-label="Nomor soal">${LKPD.soal.map((q, i) => `<button type="button" class="chip" data-n="${i}" aria-pressed="${i === 0}">Nomor ${i + 1}</button>`).join('')}<button type="button" class="chip" data-n="${n}" aria-pressed="false">Skor</button></div><div class="isi-lkpd"></div>`;
+    const w = $('.isi-lkpd', el);
+    const tampil = i => { $$('[data-n]', el).forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === i));
+      if (i === n) { w.innerHTML = `<div class="kartu" style="overflow-x:auto"><table><tr><th scope="col">Soal</th><th scope="col">Skor 3</th><th scope="col">Skor 2</th><th scope="col">Skor 1</th></tr>${LKPD.rubrik.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div><div class="kartu buku" style="margin-top:.8em"><p class="eb">Tulis di bawah jawabanmu</p>Skor: ${skor}&emsp;Jumlah [&emsp;]&emsp;Paraf [&emsp;]</div>`; return; }
+      const q = LKPD.soal[i];
+      w.innerHTML = `<div class="grid2"><div class="soal-buku"><h3>${i + 1}. ${q.judul}</h3>${q.teks.map(t => `<p>${t}</p>`).join('')}${q.bidang ? `<div class="gbr">${gambarObjek(q.bidang.titik, q.bidang.nama)}</div>` : ''}</div>
+        <div style="display:grid;gap:.7em"><div class="kartu buku"><p class="eb">Salin ke buku tugas</p>${q.buku.join('<br>')}</div>${q.tips ? `<p class="soft">${q.tips}</p>` : ''}${q.cocok ? '<div class="aksi"><button type="button" class="btn o" data-c>Cocokkan jawaban (tukar buku)</button></div><div class="umpan ok" hidden><b>Jawaban:</b> ' + q.cocok + '</div>' : ''}</div></div>`;
+      const c = $('[data-c]', w); if (c) c.onclick = () => { $('.umpan', w).hidden = false; c.hidden = true; };
+    };
+    $$('[data-n]', el).forEach(b => b.onclick = () => tampil(+b.dataset.n)); tampil(0);
   },
   diskusi(s, el) {
     el.innerHTML = kpl(s) + `<div class="grid2"><div style="display:grid;gap:.7em"><p class="lead">${s.soal}</p><ol>${s.langkah.map(l => `<li>${l}</li>`).join('')}</ol><button class="btn o" data-j>Buka jawaban</button><div class="umpan ok" hidden><b>Kesimpulan:</b> ${s.jawab}</div></div>
