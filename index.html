@@ -9,12 +9,12 @@
 <meta name="theme-color" content="#0e6e6e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%90%3C/text%3E%3C/svg%3E">
 <!--
-  Create by Pak Hazz alat bantu AI Claude Code. semoga allah berikan ilmu yang bermanfaat
+  Create by Pak Hazz alat bantu AI Claude Code. semoga Allah SWT berikan ilmu yang bermanfaat
   TEMPLATE SLIDE INTERAKTIF GABUNGAN (satu file, tanpa server, bisa offline)
   Cara pakai : klik ganda file ini di Chrome/Edge.
   Cara edit  : buka dengan Notepad/VS Code, ubah bagian "EDIT KONTEN" (CONFIG, LKPD, SLIDES, BANK). Mesin di bawahnya tidak perlu diubah.
   Tipe slide : judul, materi, pemantik, simulasi, flipcard, konsep, langkah, urutkan, benar-salah,
-               pasangkan, kuis, latihan, lkpd, tinjau, diskusi, refleksi, rekap
+               pasangkan, kartesius (studi kasus 3 mode), kuis, latihan, lkpd, tinjau, diskusi, refleksi, rekap
   Pintasan   : → Spasi PgDn = lanjut | ← PgUp = kembali | M daftar slide | G panel guru | R pilih siswa acak | J mulai/jeda jam pelajaran | T tema | F layar penuh
   LKPD       : isi diubah pada LKPD, ditampilkan di slide tipe 'lkpd' (murid menulis di buku tugas); cadangannya dicetak lewat Panel guru > Alat kelas > Cetak LKPD (Ctrl+P juga mencetak LKPD).
   Font: memakai font sistem (tanpa unduhan), jadi 100% offline.
@@ -49,7 +49,7 @@ header.top{flex-wrap:wrap}
 .btn:disabled{opacity:.45;cursor:default}.btn:hover:not(:disabled){filter:brightness(1.08)}
 .bar{position:relative;height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
 main{position:relative;min-height:0;overflow-y:auto}
-.slide{max-width:1100px;margin:0 auto;padding:clamp(12px,2.5vh,32px) 6px 28px;display:flex;flex-direction:column;gap:.9em;min-height:100%;justify-content:center}
+.slide{max-width:1640px;margin:0 auto;padding:clamp(12px,2.5vh,32px) 6px 28px;display:flex;flex-direction:column;gap:.9em;min-height:100%;justify-content:center}
 .slide.in{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .eb{font:600 .78em var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
 .kartu{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:.9em 1.1em}
@@ -88,7 +88,19 @@ dialog::backdrop{background:rgba(20,28,38,.6)}.dh{display:flex;align-items:cente
 .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .vk{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.15;padding:0 .4em;border-left:2px solid;border-right:2px solid;border-radius:.6em/50%}
-.gbr{max-width:400px;margin:.4em auto 0}
+.gbr{max-width:620px;margin:.4em auto 0}
+/* Kolom gambar bidang Kartesius dibuat lebih lebar dari kolom teks */
+.gk{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(min(100%,320px),1fr);gap:1em;align-items:start}
+.gk.kanan{grid-template-columns:minmax(min(100%,320px),1fr) minmax(0,1.7fr)}
+@media(max-width:900px){.gk,.gk.kanan{grid-template-columns:minmax(0,1fr)}}
+svg.bk{display:block;width:100%;height:auto;max-height:max(300px,calc(100dvh - 450px));margin:0 auto}
+.kk{display:grid;grid-template-columns:auto 1fr;gap:.45em .9em;align-items:center}
+.gk.kanan svg.bk{max-height:max(260px,calc(100dvh - 560px))}
+.kk .nm{font-weight:700;line-height:1.2}
+.kk .isian{display:flex;align-items:center;gap:.35em;font:700 1.2em var(--fd)}
+.kk input{width:3.6em;text-align:center;font:700 1em var(--f)}
+.kk .hasil-k{min-width:3.2em;text-align:center;border:2px dashed var(--acc);background:var(--accw);border-radius:10px;padding:.15em .5em;color:var(--acc)}
+.langkah-k{margin:0;padding-left:1.4em;font-variant-numeric:tabular-nums}
 .soal-buku{font-size:1.25em}
 .buku{font-size:1.15em;line-height:1.9;font-variant-numeric:tabular-nums}
 .tebak input{width:4.5em}
@@ -248,7 +260,7 @@ function bidang(isi, aria) {
   for (let x = xmin + 2; x < xmax; x += 2) if (x) g += `<text x="${X(x)}" y="${Y(0) + 15}" text-anchor="middle" font-size="10" style="fill:currentColor;opacity:.7">${tanda(x)}</text>`;
   for (let y = ymin + 2; y < ymax; y += 2) if (y) g += `<text x="${X(0) - 6}" y="${Y(y) + 4}" text-anchor="end" font-size="10" style="fill:currentColor;opacity:.7">${tanda(y)}</text>`;
   g += `<text x="${X(xmax) - 4}" y="${Y(0) - 6}" text-anchor="end" font-size="13" font-weight="700" style="fill:currentColor">x</text><text x="${X(0) + 7}" y="${Y(ymax) + 12}" font-size="13" font-weight="700" style="fill:currentColor">y</text><text x="${X(0) - 5}" y="${Y(0) + 15}" text-anchor="end" font-size="10" style="fill:currentColor;opacity:.7">O</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria || 'Bidang Kartesius'}" style="width:100%;max-width:560px;color:var(--ink)"><defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--gold)"/></marker></defs>${g}${isi({ X, Y, u, mk: `url(#${id})` })}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria || 'Bidang Kartesius'}" class="bk" style="color:var(--ink)"><defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--gold)"/></marker></defs>${g}${isi({ X, Y, u, mk: `url(#${id})` })}</svg>`;
 }
 const titik = (h, x, y, lbl, w = 'var(--acc)') => `<circle cx="${h.X(x)}" cy="${h.Y(y)}" r="5.5" style="fill:${w};stroke:#fff;stroke-width:1.5"/><text x="${h.X(x) + 7}" y="${h.Y(y) - 8}" font-size="13" font-weight="800" style="fill:currentColor">${lbl}</text>`;
 const pts = (h, P) => P.map(([x, y]) => h.X(x) + ',' + h.Y(y)).join(' ');
@@ -334,7 +346,7 @@ const SLIDES = [
     gambar: denah(),
     catatan: 'Niteni (mengamati). Denah dan koordinatnya ilustrasi, bukan letak sebenarnya; perpustakaan sebenarnya di lantai 2 Gedung Utama. Posisi simbol bisa diubah di daftar TEMPAT. Beri 60 detik berpikir, lalu diskusi dengan teman sebelah. Kumpulkan dugaan: 8 ke kanan dan 4 ke atas, ditulis (8, 4). Jangan memberi istilah translasi dulu.' },
 
-  { tipe: 'simulasi', id: 'eks1', waktu: 8, label: 'Niteni · Eksplorasi 1', judul: 'Ke mana titik P berpindah?',
+  { tipe: 'simulasi', id: 'eks1', waktu: 6, label: 'Niteni · Eksplorasi 1', judul: 'Ke mana titik P berpindah?',
     soal: 'Titik <b>P(−3, 2)</b> digeser oleh T(a, b). Pilih nilai a dan b. <b>Tebak dulu</b> koordinat P′, baru tekan <b>Cek tebakan</b>. Catat minimal 3 percobaan.', minCatat: 3, tebak: v => [A0[0] + v.a, A0[1] + v.b],
     slider: [{ k: 'a', label: 'a (mendatar)', min: -4, max: 7, val: 3 }, { k: 'b', label: 'b (tegak)', min: -6, max: 4, val: 1 }],
     hasil: v => [['Titik awal', 'P' + koord(...A0)], ['Translasi', 'T' + koord(v.a, v.b)], ['Arah', arah(v.a, v.b)], ['Bayangan', 'P′' + koord(A0[0] + v.a, A0[1] + v.b)]],
@@ -352,7 +364,7 @@ const SLIDES = [
             { d: 'Komponen b', b: 'Pergeseran tegak. Positif ke atas, negatif ke bawah.' }],
     catatan: 'Minta murid menebak arti tiap istilah dari eksplorasi tadi sebelum kartu dibuka.' },
 
-  { tipe: 'simulasi', id: 'eks2', waktu: 8, label: 'Niteni · Eksplorasi 2', judul: 'Apakah bentuk segitiga ikut berubah?',
+  { tipe: 'simulasi', id: 'eks2', waktu: 7, label: 'Niteni · Eksplorasi 2', judul: 'Apakah bentuk segitiga ikut berubah?',
     soal: 'Segitiga <b>ABC</b> dengan A(1, 1), B(4, 1), C(1, 4) digeser oleh T(a, b). Amati bentuk, ukuran, dan arah hadap bayangannya. <b>Hitung petak</b> pada tiap sisi: bandingkan AB dengan A′B′, AC dengan A′C′, dan pergeseran mendatar serta tegak pada BC dengan B′C′. Catat minimal 3 percobaan.', minCatat: 3,
     slider: [{ k: 'a2', label: 'a (mendatar)', min: -6, max: 4, val: -5 }, { k: 'b2', label: 'b (tegak)', min: -6, max: 2, val: -3 }],
     hasil: v => { const Q = SEG.map(([x, y]) => koord(x + v.a2, y + v.b2)); return [['Translasi', 'T' + koord(v.a2, v.b2)], ['A′, B′, C′', Q.join(', ')]]; },
@@ -361,10 +373,11 @@ const SLIDES = [
     temuan: 'Semua titik sudut bergeser dengan jarak dan arah yang sama. Bentuk, ukuran, dan arah hadap segitiga tidak berubah; yang berubah hanya letaknya.',
     catatan: 'Tanyakan: apakah ada titik sudut yang bergeser lebih jauh dari titik lain? Apakah segitiganya terbalik atau berputar? Bandingkan dengan pindah gedung: tubuh kita tidak berubah ukuran.' },
 
-  { tipe: 'konsep', id: 'konsep', waktu: 5, label: 'Konsep', judul: 'Bagaimana aturan translasi?',
+  { tipe: 'konsep', id: 'konsep', waktu: 4, label: 'Konsep', judul: 'Bagaimana aturan translasi?',
     tab: [{ n: 'Definisi', h: '<p class="lead"><b>Translasi</b> (pergeseran) memindahkan setiap titik pada bidang dengan <b>jarak dan arah yang sama</b>.</p><p class="formula">T(a, b): (x, y) → (x + a, y + b)</p><p>Bentuk vektor kolom: <b>T = ' + vk('a', 'b') + '</b>, sehingga ' + vk('x′', 'y′') + ' = ' + vk('x', 'y') + ' + ' + vk('a', 'b') + '. Contoh: ' + vk(2, -1) + ' + ' + vk(-4, 3) + ' = ' + vk(-2, 2) + '.</p><p>a menggeser mendatar (positif ke kanan), b menggeser tegak (positif ke atas).</p>' },
           { n: 'Mencari bayangan', h: '<p class="formula">A(x, y) → A′(x + a, y + b)</p><p>Tambahkan a pada absis dan b pada ordinat. Untuk bangun datar, geser setiap titik sudutnya, lalu hubungkan kembali.</p><p class="soft">Contoh: A(2, −1) oleh T(−4, 3) menjadi A′(−2, 2).</p>' },
           { n: 'Mencari translasi', h: '<p>Jika titik awal dan bayangannya diketahui:</p><p class="formula">a = x′ − x &nbsp;·&nbsp; b = y′ − y</p><p class="soft">Contoh: U(−5, −2) ke K(3, 2): a = 3 − (−5) = 8, b = 2 − (−2) = 4, jadi T(8, 4).</p>' },
+          { n: 'Mencari titik asal', h: '<p>Jika bayangan dan translasinya diketahui, geser balik bayangan:</p><p class="formula">x = x′ − a &nbsp;·&nbsp; y = y′ − b</p><p class="soft">Contoh: P′(1, 3) hasil T(4, −2): x = 1 − 4 = −3, y = 3 − (−2) = 5, jadi P(−3, 5).</p>' },
           { n: 'Sifat', h: '<ul><li>Bentuk dan ukuran bangun tetap (bayangan kongruen dengan objek).</li><li>Arah hadap bangun tetap, tidak terbalik dan tidak berputar.</li><li>Setiap titik bergeser sama jauh dan searah.</li><li>Sisi bayangan sejajar atau segaris dengan sisi objek.</li></ul>' },
           { n: 'Salah kaprah', h: '<ul><li><b>Tanda a atau b.</b> T(−3, 2) berarti 3 ke kiri, bukan ke kanan.</li><li><b>Komponen tertukar.</b> a untuk absis, b untuk ordinat.</li><li><b>Mengurangi, bukan menambah.</b> Bayangan selalu (x + a, y + b), termasuk saat a negatif.</li><li><b>Mencari translasi terbalik.</b> a = x′ − x (bayangan dikurangi asal), bukan x − x′.</li><li><b>Mengira ukuran berubah.</b> Translasi hanya memindahkan letak.</li></ul>' }],
     catatan: 'Hubungkan temuan dua eksplorasi dengan bahasa formal. Tab Mencari translasi memakai contoh denah pemantik. Gunakan tab Salah kaprah sebelum latihan.' },
@@ -396,10 +409,14 @@ const SLIDES = [
     gambar: k => garisSVG(k),
     catatan: 'Sebelum membuka langkah 1, tanyakan: berapa titik yang perlu digeser untuk menggambar bayangan garis? Pancing: kapan g′ berimpit dengan g? Contohnya T(1, 2).' },
 
+  { tipe: 'kartesius', id: 'studi', waktu: 5, label: 'Niroke · Studi kasus', judul: 'Coba sendiri di bidang Kartesius',
+    awal: { x: -3, y: 2, a: 5, b: -4, xx: 2, yy: -2 },        // angka awal saat slide dibuka; boleh diubah
+    catatan: 'Tiga studi kasus dalam satu bidang. (1) Isi titik asal dan translasi, bayangan muncul otomatis. (2) Isi titik asal dan bayangan, translasi muncul otomatis. (3) Isi bayangan dan translasi, titik asal muncul otomatis. Centang Tebak dulu agar hasil tersembunyi sampai murid menjawab di buku; minta murid maju mengetik angka. Batas bidang: x dari −8 sampai 8, y dari −6 sampai 6.' },
+
   { tipe: 'kuis', id: 'kuis', waktu: 5, label: 'Kuis', judul: 'Cek pemahamanmu', jumlah: { 1: 2, 2: 2, 3: 1 },
     catatan: 'Lima soal acak berjenjang dari bank soal, selalu memuat bangun datar dan soal cerita denah. Soal salah otomatis masuk ke slide Tinjau kesalahan. Matikan kunci jawaban di Panel guru sebelum murid mengerjakan.' },
 
-  { tipe: 'latihan', id: 'latihan', waktu: 4, label: 'Latihan mandiri', judul: 'Soal selalu baru',
+  { tipe: 'latihan', id: 'latihan', waktu: 3, label: 'Latihan mandiri', judul: 'Soal selalu baru',
     levelNama: ['Bayangan satu titik', 'Translasi dan bangun datar', 'Soal cerita denah', 'Dua translasi'],
     catatan: 'Soal dibangkitkan acak, jawabannya bisa negatif. Murid yang sudah paham naik level setelah 2 jawaban benar tanpa petunjuk. Tombol Pengayaan (dua translasi berurutan) di luar capaian wajib, untuk murid yang cepat selesai.' },
 
@@ -591,13 +608,13 @@ const RENDER = {
     el.innerHTML = kpl(s) + `<ol class="kol">${s.poin.map((p, i) => `<li class="kartu"><b style="color:var(--acc)">${s.penanda === 'TP' ? 'TP' + (i + 1) : '•'}</b> ${p}</li>`).join('')}</ol>`;
   },
   pemantik(s, el) {
-    el.innerHTML = kpl(s) + `<div class="grid2"><div style="display:grid;gap:.8em"><p class="lead">${s.soal}</p>${TIMER_HTML}
+    el.innerHTML = kpl(s) + `<div class="gk kanan"><div style="display:grid;gap:.8em"><p class="lead">${s.soal}</p>${TIMER_HTML}
       ${s.petunjuk.map(p => `<div class="kartu pt" hidden><b>Petunjuk:</b> ${p}</div>`).join('')}<div class="aksi"><button class="btn o" data-m>Tampilkan petunjuk</button><button class="btn o" data-u>↺ Sembunyikan</button></div></div><div style="text-align:center">${s.gambar}</div></div>`;
     timer(el, s.detik || 30); bukaBertahap(el, '.pt', $('[data-m]', el), $('[data-u]', el), 'Tampilkan petunjuk');
   },
   simulasi(s, el) {
     const v = {}, rows = [], MAXB = 8; let sudah = false, buka = !s.tebak;
-    el.innerHTML = kpl(s) + `<p class="lead">${s.soal}</p><div class="grid2"><div class="kartu" style="text-align:center"><div class="svg"></div></div><div style="display:grid;gap:.7em">
+    el.innerHTML = kpl(s) + `<p class="lead">${s.soal}</p><div class="gk"><div class="kartu" style="text-align:center"><div class="svg"></div></div><div style="display:grid;gap:.7em">
       <div class="kartu" style="display:grid;gap:.4em">${s.slider.map(x => `<label for="sl-${x.k}"><b>${x.label}:</b> <output id="o-${x.k}">${x.val}</output></label><input type="range" id="sl-${x.k}" min="${x.min}" max="${x.max}" step="1" value="${x.val}">`).join('')}<dl class="hasil" style="display:grid;grid-template-columns:1fr auto;gap:.2em 1em;margin:.4em 0 0"></dl></div>
       ${s.tebak ? `<form class="aksi tebak" novalidate><b>Tebakanku: P′(</b><input type="text" aria-label="Tebakan absis P aksen" autocomplete="off"><b>,</b><input type="text" aria-label="Tebakan ordinat P aksen" autocomplete="off"><b>)</b><button class="btn">Cek tebakan</button></form><div class="utb"><div class="umpan" hidden aria-live="polite"></div></div>` : ''}
       <div class="aksi"><button class="btn" data-c>Catat ke tabel</button><button class="btn o" data-h>↺ Hapus tabel</button><button class="btn o" data-t disabled>Rumuskan temuan</button></div><p class="soft st" aria-live="polite"></p>
@@ -633,7 +650,7 @@ const RENDER = {
   langkah(s, el) {
     const daftar = `<ol class="kol">${s.langkah.map((l, i) => `<li class="kartu lk" style="display:flex;gap:.8em"><b class="hrf">${i + 1}</b><div><b>${l[0]}</b><br><span class="soft">${l[1]}</span></div></li>`).join('')}</ol>
       <div class="aksi"><button class="btn" data-m></button><button class="btn o" data-u>↺ Sembunyikan</button></div>`;
-    el.innerHTML = kpl(s) + `<p class="lead">${s.soal}</p>` + (s.gambar ? `<div class="grid2"><div class="kartu gb" style="text-align:center"></div><div style="display:grid;gap:.6em">${daftar}</div></div>` : daftar);
+    el.innerHTML = kpl(s) + `<p class="lead">${s.soal}</p>` + (s.gambar ? `<div class="gk"><div class="kartu gb" style="text-align:center"></div><div style="display:grid;gap:.6em">${daftar}</div></div>` : daftar);
     bukaBertahap(el, '.lk', $('[data-m]', el), $('[data-u]', el), 'Buka langkah berikutnya');
     if (s.gambar) { const g = () => { $('.gb', el).innerHTML = s.gambar($$('.lk', el).filter(x => !x.hidden).length); }; ['[data-m]', '[data-u]'].forEach(q => $(q, el).addEventListener('click', g)); g(); }
   },
@@ -657,6 +674,83 @@ const RENDER = {
       else umpan(U, ok, ok ? 'Urutan tepat.' : 'Belum tepat.', ok ? (s.pola || 'Urutan sudah sesuai alur penyelesaian.') : `${tepat} dari ${n} langkah sudah di posisi yang benar. Perbaiki yang bertanda merah.`);
     };
     $('[data-r]', el).onclick = mulai; mulai();
+  },
+  kartesius(s, el) {
+    /* Tiga mode: dua baris diisi murid, baris ketiga dihitung otomatis */
+    const MODE = [
+      { n: '1. Cari bayangan', isi: ['P', 'T'], cari: 'B',
+        hitung: v => ({ ...v, xx: v.x + v.a, yy: v.y + v.b }),
+        langkah: r => [`x′ = x + a = ${tm(r.x, r.a)} = ${tanda(r.xx)}`, `y′ = y + b = ${tm(r.y, r.b)} = ${tanda(r.yy)}`, `Jadi bayangannya <b>P′${koord(r.xx, r.yy)}</b>.`] },
+      { n: '2. Cari translasi', isi: ['P', 'B'], cari: 'T',
+        hitung: v => ({ ...v, a: v.xx - v.x, b: v.yy - v.y }),
+        langkah: r => [`a = x′ − x = ${kr(r.xx, r.x)} = ${tanda(r.a)}`, `b = y′ − y = ${kr(r.yy, r.y)} = ${tanda(r.b)}`, `Jadi translasinya <b>T${koord(r.a, r.b)}</b>: ${arah(r.a, r.b)}.`] },
+      { n: '3. Cari titik asal', isi: ['B', 'T'], cari: 'P',
+        hitung: v => ({ ...v, x: v.xx - v.a, y: v.yy - v.b }),
+        langkah: r => [`x = x′ − a = ${kr(r.xx, r.a)} = ${tanda(r.x)}`, `y = y′ − b = ${kr(r.yy, r.b)} = ${tanda(r.y)}`, `Jadi titik asalnya <b>P${koord(r.x, r.y)}</b>. Periksa: ${koord(r.x, r.y)} + T${koord(r.a, r.b)} = ${koord(r.xx, r.yy)}.`] }
+    ];
+    const kr = (p, q) => `${tanda(p)} − ${q < 0 ? '(' + tanda(q) + ')' : q}`, tm = (p, q) => `${tanda(p)} + ${q < 0 ? '(' + tanda(q) + ')' : q}`;
+    const BAR = { P: ['Titik asal', 'P', 'x', 'y'], T: ['Translasi', 'T', 'a', 'b'], B: ['Bayangan', 'P′', 'xx', 'yy'] };
+    const LBL = { x: 'x', y: 'y', a: 'a', b: 'b', xx: 'x′', yy: 'y′' };
+    const v = { ...s.awal }, rows = []; let m = 0, buka = true, r = null;
+    el.innerHTML = kpl(s) + `<div role="tablist" class="chips" aria-label="Studi kasus">${MODE.map((d, i) => `<button class="chip" role="tab" data-m="${i}" aria-selected="${i === 0}">${d.n}</button>`).join('')}</div>
+      <div class="gk"><div class="kartu" style="text-align:center"><div class="svg"></div></div>
+      <div style="display:grid;gap:.7em"><div class="kartu kk"></div>
+        <label><input type="checkbox" data-tb> Tebak dulu (hasil disembunyikan)</label>
+        <div class="aksi"><button class="btn" data-bk hidden>Buka hasil</button><button class="btn o" data-c>Catat ke tabel</button><button class="btn o" data-h>↺ Hapus tabel</button></div>
+        <div class="umpan" hidden aria-live="polite"></div>
+        <div class="kartu lk" hidden><b>Cara menghitung</b><ol class="langkah-k"></ol></div>
+        <div class="kartu tb" hidden style="overflow-x:auto"><table><thead><tr><th scope="col">Kasus</th><th scope="col">P</th><th scope="col">T</th><th scope="col">P′</th></tr></thead><tbody></tbody></table></div></div></div>`;
+    const kk = $('.kk', el), U = $('.umpan', el), bk = $('[data-bk]', el), tb = $('[data-tb]', el);
+    const dalam = (x, y) => x >= -8 && x <= 8 && y >= -6 && y <= 6;
+    const susun = () => {     // baris yang diisi berupa kotak isian, baris yang dicari berupa kotak hasil
+      const d = MODE[m];
+      kk.innerHTML = ['P', 'T', 'B'].map(k => { const [nm, sb, p, q] = BAR[k], cari = d.cari === k;
+        const sel = f => cari ? `<span class="hasil-k" data-o="${f}">?</span>` : `<input type="text" inputmode="text" autocomplete="off" data-f="${f}" value="${tanda(v[f])}" aria-label="${nm}, ${LBL[f]}">`;
+        return `<span class="nm">${nm}${cari ? '<br><small class="soft">(otomatis)</small>' : ''}</span><span class="isian">${sb}(${sel(p)},${sel(q)})</span>`; }).join('');
+      $$('input', kk).forEach(i => i.oninput = () => hitung());
+      hitung();
+    };
+    const gambar = () => {
+      const w = $('.svg', el);
+      if (!r) { w.innerHTML = bidang(() => '', 'Bidang Kartesius kosong'); return; }
+      const asalAda = dalam(r.x, r.y), bayAda = dalam(r.xx, r.yy);
+      if (!buka) {           // sembunyikan yang dicari
+        const tampil = MODE[m].cari === 'B' ? [[[r.x, r.y], 'P']] : MODE[m].cari === 'P' ? [[[r.xx, r.yy], 'P′']] : [[[r.x, r.y], 'P'], [[r.xx, r.yy], 'P′']];
+        const ok = tampil.filter(([[x, y]]) => dalam(x, y));
+        w.innerHTML = gambarObjek(ok.map(t => t[0]), ok.map(t => t[1])); return;
+      }
+      if (asalAda && bayAda) { w.innerHTML = geserSVG([[r.x, r.y]], r.a, r.b, ['P']); return; }
+      const ok = [[[r.x, r.y], 'P', asalAda], [[r.xx, r.yy], 'P′', bayAda]].filter(t => t[2]);
+      w.innerHTML = gambarObjek(ok.map(t => t[0]), ok.map(t => t[1]));
+    };
+    const tulisHasil = () => {
+      const d = MODE[m], [, , p, q] = BAR[d.cari];
+      $$('[data-o]', kk).forEach(o => { o.textContent = !r ? '?' : buka ? tanda(r[o.dataset.o]) : '?'; });
+      const lk = $('.lk', el); lk.hidden = !r || !buka;
+      if (r && buka) $('.langkah-k', el).innerHTML = d.langkah(r).map(t => `<li>${t}</li>`).join('');
+      bk.hidden = !r || buka;
+      if (!r) return;
+      if (!dalam(r.x, r.y) || !dalam(r.xx, r.yy)) umpan(U, 'info', 'Ada titik di luar bidang.', 'Bidang hanya memuat x dari −8 sampai 8 dan y dari −6 sampai 6, jadi titik itu tidak digambar. Perhitungannya tetap berlaku.');
+      else U.hidden = true;
+    };
+    function hitung() {
+      const d = MODE[m], isi = {}; let sah = true;
+      $$('input', kk).forEach(i => { const n = bacaAngka(i.value); const ok = n !== null && Number.isInteger(n) && Math.abs(n) <= 30; i.style.borderColor = ok ? '' : 'var(--bad)'; if (ok) isi[i.dataset.f] = n; else sah = false; });
+      if (!sah) { r = null; umpan(U, 'info', 'Isi semua kotak dengan bilangan bulat.', 'Contoh: 4, −3, atau -3.'); gambar(); tulisHasil(); U.hidden = false; return; }
+      Object.assign(v, isi); r = d.hitung({ ...v });
+      if (tb.checked) buka = false;
+      gambar(); tulisHasil();
+    }
+    tb.onchange = () => { buka = !tb.checked; gambar(); tulisHasil(); };
+    bk.onclick = () => { buka = true; gambar(); tulisHasil(); };
+    const log = () => { $('tbody', el).innerHTML = rows.map(x => `<tr>${x.map(c => `<td>${c}</td>`).join('')}</tr>`).join(''); $('.tb', el).hidden = !rows.length; };
+    $('[data-c]', el).onclick = () => { if (!r) return; if (!buka) { umpan(U, 'info', 'Buka hasil dulu.', 'Tebak di buku, lalu tekan Buka hasil sebelum mencatat.'); return; }
+      const baris = [String(m + 1), koord(r.x, r.y), koord(r.a, r.b), koord(r.xx, r.yy)];
+      if (rows.some(x => x.join('|') === baris.join('|'))) { umpan(U, 'info', 'Data itu sudah tercatat.', 'Ubah angkanya untuk kasus baru.'); return; }
+      if (rows.length >= 8) rows.shift(); rows.push(baris); log(); };
+    $('[data-h]', el).onclick = () => { rows.length = 0; log(); };
+    $$('[data-m]', el).forEach(b => b.onclick = () => { m = +b.dataset.m; $$('[data-m]', el).forEach(x => x.setAttribute('aria-selected', x === b)); buka = !tb.checked; susun(); });
+    susun();
   },
   'benar-salah'(s, el) {
     el.innerHTML = kpl(s) + `<div class="kol">${s.pernyataan.map((p, i) => `<div class="kartu" data-i="${i}"><p><b>${i + 1}.</b> ${p.t}</p><div class="aksi" style="margin:.5em 0"><button class="btn o" data-j="1" ${p.j ? 'data-benar' : ''}>Benar</button><button class="btn o" data-j="0" ${p.j ? '' : 'data-benar'}>Salah</button></div><div class="umpan" hidden aria-live="polite"></div></div>`).join('')}</div>`;
