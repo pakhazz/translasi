@@ -230,6 +230,32 @@ svg.bk text{font-size:14px}svg.bk .nm{font-size:17px}
 .btn.s{white-space:nowrap}.umpan.ok b::before,.umpan.no b::before{content:none}.umpan.ok>b:first-child::before{content:"✓ "}.umpan.no>b:first-child::before{content:"✗ "}
 @media(min-width:901px) and (max-width:1500px){body.kelas .tools .lbl{display:none}}
 @media(max-width:900px){.tahap{font-size:.6em}}
+/* ===== HP dan tablet tegak: halaman digulir di dalam area isi, kartu setinggi isinya ===== */
+#app{grid-template-rows:auto auto minmax(0,1fr) auto}
+@media(max-width:900px){
+  .slide{justify-content:flex-start}
+  .slide .jk,.slide .cara,.slide .sisi,.slide .layar,.slide .jl{min-height:auto;overflow:visible}
+  .slide>.kol3,.slide .kol3{flex:none!important;min-height:auto!important}
+  .slide .layar.adegan{overflow:hidden}
+  .slide .besar{flex:none!important;height:11em}
+  .cara .isi>svg{height:auto;flex:none}
+  .papan-p{font-size:1.08em;gap:.25em .4em;grid-template-columns:2.9em minmax(max-content,1fr) auto minmax(max-content,1fr)}
+  header.top{gap:.35em}header.top .hud,header.top #jam-slide{display:none}header.top .brand{flex:1 1 40%;min-width:0}
+  header.top .jam{flex:1 1 auto}header.top .tools{gap:.3em}
+  footer.nav{padding-block:.4em}
+}
+@media(max-width:900px) and (max-height:480px){header.top .brand{display:none}}
+@media(max-width:900px){
+  .slide .kol,.slide .grid2,.slide[data-tipe=flipcard] .grid2,.slide[data-tipe=materi] .kol,.slide[data-tipe=benar-salah] .kol{flex:none;grid-auto-rows:auto;max-height:none;min-height:auto}
+  .slide .flip,.slide .penuh{flex:none!important;min-height:4.6em;overflow:visible}
+  .slide[data-tipe=materi] .kartu{font-size:1.08em}
+  .slide .papan-p{font-size:1.2em}.papan-p .kn{display:none}
+  .slide .papan-p.rapat{font-size:1.1em}.slide .cara .papan-p{font-size:1.15em;grid-template-columns:0 minmax(max-content,1fr) auto minmax(max-content,1fr);padding:.3em 0}
+  .cara .isi{flex:none;min-height:auto;overflow:visible}.cara.tutup .isi,.cara.tutup .ket{display:none}
+  .slide[data-tipe=refleksi] .kolg{grid-template-columns:minmax(0,1fr)!important}.slide[data-tipe=refleksi] .isi-g{order:-1;height:8em!important}
+  .rb{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35em}.rb .chip{white-space:normal;font-size:.85em;line-height:1.2;padding:.45em .3em;justify-content:center}
+  .tahap{min-width:max-content;font-size:.62em}.bar{gap:3px}
+}
 </style>
 </head>
 <body>
@@ -1071,7 +1097,7 @@ const RENDER = {
     s.pasang($('.layar', el)); timer(el, s.durasi || 60); $('[data-j]', el).onclick = () => { $('[data-j]', el).hidden = true; const u = $('.umpan', el); u.hidden = false; u.scrollIntoView({ block: 'nearest' }); };
   },
   refleksi(s, el) {
-    el.innerHTML = kpl(s) + `<div style="display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:1em;align-items:stretch"><div class="kol">${s.tujuan.map((t, i) => `<div class="kartu nilai" data-i="${i}"><p><b>${i + 1}.</b> ${t.t}</p><div class="rb" role="radiogroup" aria-label="Penilaian tujuan ${i + 1}" >${['Belum paham', 'Hampir paham', 'Sudah paham'].map((n, j) => `<button class="chip" role="radio" aria-checked="false" data-v="${j + 1}">${n}</button>`).join('')}</div></div>`).join('')}</div><div class="isi-g" style="height:100%;max-height:15em">${gelas(.05)}</div></div>
+    el.innerHTML = kpl(s) + `<div class="kolg" style="display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:1em;align-items:stretch"><div class="kol">${s.tujuan.map((t, i) => `<div class="kartu nilai" data-i="${i}"><p><b>${i + 1}.</b> ${t.t}</p><div class="rb" role="radiogroup" aria-label="Penilaian tujuan ${i + 1}" >${['Belum paham', 'Hampir paham', 'Sudah paham'].map((n, j) => `<button class="chip" role="radio" aria-checked="false" data-v="${j + 1}">${n}</button>`).join('')}</div></div>`).join('')}</div><div class="isi-g" style="height:100%;max-height:15em">${gelas(.05)}</div></div>
       <div class="kol hs" aria-live="polite"></div><details class="kartu"><summary><b>Tiket keluar:</b> ${s.tiket}</summary><p style="margin-top:.5em">${s.contoh}</p></details>`;
     const hasil = () => { const w = $('.hs', el); w.innerHTML = '';
       s.tujuan.forEach((t, i) => { const r = S.rating[i]; if (!r || r === 3) return; const d = document.createElement('div'); d.className = 'umpan'; d.innerHTML = `Tujuan ${i + 1} masih ${r === 1 ? 'belum paham' : 'hampir paham'}. `;
